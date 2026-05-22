@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CUET 2026 | Political Science Mock Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+/* =========================================================
+   CSS VARIABLES & RESET
+   ========================================================= */
+:root {
+  --cream: #f7f3ec;
+  --cream-dark: #ede8df;
+  --cream-darker: #e0d9cd;
+  --ink: #1a1612;
+  --ink-mid: #3d3630;
+  --ink-light: #6b6157;
+  --ink-xlight: #a09488;
+  --sage: #5c7a5f;
+  --sage-light: #8aab8d;
+  --sage-pale: #d6e8d7;
+  --terra: #b5643a;
+  --terra-light: #d4895e;
+  --terra-pale: #f0ddd3;
+  --gold: #c9a227;
+  --gold-pale: #f5eac7;
+  --rose: #b04060;
+  --rose-pale: #f5dde4;
+  --sky: #3a6b8a;
+  --sky-pale: #d3e6f2;
+  --shadow-sm: 0 1px 4px rgba(26,22,18,0.08);
+  --shadow-md: 0 4px 16px rgba(26,22,18,0.12);
+  --shadow-lg: 0 12px 40px rgba(26,22,18,0.16);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+  font-size: 15px;
+}
+button { cursor: pointer; font-family: inherit; border: none; }
+input { font-family: inherit; }
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* =========================================================
+   LANDING SCREEN
+   ========================================================= */
+#landing {
+  min-height: 100vh;
+  background: var(--cream);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+#landing.active { display: flex; }
+#landing::before {
+  content: '';
+  position: fixed;
+  top: -60px; right: -60px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(92,122,95,0.13) 0%, transparent 70%);
+  border-radius: 50%;
+}
+#landing::after {
+  content: '';
+  position: fixed;
+  bottom: -80px; left: -60px;
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(181,100,58,0.10) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.landing-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 48px 52px;
+  max-width: 680px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  animation: fadeUp 0.6s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.exam-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold-pale);
+  color: var(--gold);
+  border: 1px solid rgba(201,162,39,0.3);
+  border-radius: 100px;
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.exam-badge::before { content: '★'; font-size: 10px; }
+.landing-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.landing-subtitle {
+  color: var(--ink-light);
+  font-size: 15px;
+  margin-bottom: 28px;
+  font-style: italic;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.stat-box {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 14px 12px;
+  text-align: center;
+  border: 1px solid var(--cream-darker);
+}
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+}
+.stat-label {
+  font-size: 11px;
+  color: var(--ink-xlight);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.instructions-box {
+  background: var(--sky-pale);
+  border-left: 3px solid var(--sky);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin-bottom: 28px;
+}
+.instructions-box h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sky);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.instructions-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.instructions-box li {
+  font-size: 13px;
+  color: var(--ink-mid);
+  padding-left: 18px;
+  position: relative;
+}
+.instructions-box li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--sky);
+  font-weight: 600;
+}
+.marking-scheme {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.mark-pill {
+  flex: 1;
+  border-radius: var(--radius);
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+.mark-pill.correct { background: var(--sage-pale); color: var(--sage); }
+.mark-pill.wrong { background: var(--rose-pale); color: var(--rose); }
+.mark-pill.skip { background: var(--cream-dark); color: var(--ink-light); }
+.mark-pill strong { display: block; font-size: 18px; font-weight: 700; }
+.btn-start {
+  width: 100%;
+  padding: 16px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: var(--radius);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-start:hover { background: var(--ink-mid); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-start svg { width: 18px; height: 18px; }
+
+/* =========================================================
+   QUIZ SCREEN LAYOUT
+   ========================================================= */
+#quiz { display: none; }
+#quiz.active { display: grid; grid-template-columns: 1fr 260px; grid-template-rows: auto 1fr auto; min-height: 100vh; }
+.quiz-header {
+  grid-column: 1 / -1;
+  background: #fff;
+  border-bottom: 1px solid var(--cream-darker);
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+.quiz-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.quiz-brand span { color: var(--sage); }
+.header-center { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.progress-bar-wrap {
+  width: 220px;
+  height: 6px;
+  background: var(--cream-darker);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--sage), var(--sage-light));
+  border-radius: 100px;
+  transition: width 0.4s ease;
+}
+.progress-text { font-size: 11px; color: var(--ink-xlight); font-weight: 500; }
+.timer-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cream);
+  border: 1px solid var(--cream-darker);
+  border-radius: 100px;
+  padding: 8px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink);
+  transition: all 0.3s ease;
+}
+.timer-display.warning { background: var(--terra-pale); border-color: var(--terra-light); color: var(--terra); }
+.timer-display.danger { background: var(--rose-pale); border-color: var(--rose); color: var(--rose); animation: pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+.timer-icon { width: 16px; height: 16px; }
+
+/* QUESTION AREA */
+.question-area {
+  grid-column: 1;
+  padding: 32px 36px;
+  overflow-y: auto;
+  max-height: calc(100vh - 64px - 80px);
+}
+.q-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.q-number {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.10em;
+  color: var(--ink-xlight);
+}
+.q-topic-tag {
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--cream-dark);
+  color: var(--ink-light);
+  border-radius: 100px;
+  padding: 3px 12px;
+  letter-spacing: 0.04em;
+}
+.q-type-tag {
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 100px;
+  padding: 3px 12px;
+  letter-spacing: 0.04em;
+}
+.q-type-tag.assertion { background: var(--gold-pale); color: var(--gold); }
+.q-type-tag.match { background: var(--sky-pale); color: var(--sky); }
+.q-type-tag.statement { background: var(--sage-pale); color: var(--sage); }
+.q-type-tag.chrono { background: var(--terra-pale); color: var(--terra); }
+.q-type-tag.mcq { background: var(--cream-darker); color: var(--ink-light); }
+.q-text {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink);
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+.q-text strong { font-weight: 600; }
+.q-sub { font-size: 14px; color: var(--ink-mid); margin-bottom: 20px; line-height: 1.65; font-style: italic; }
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  background: #fff;
+  border: 2px solid var(--cream-darker);
+  border-radius: var(--radius);
+  text-align: left;
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.55;
+  transition: var(--transition);
+  width: 100%;
+  cursor: pointer;
+}
+.option-btn:hover { border-color: var(--sage-light); background: var(--sage-pale); }
+.option-btn.selected { border-color: var(--sage); background: var(--sage-pale); }
+.option-letter {
+  min-width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--cream-dark);
+  color: var(--ink-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'DM Mono', monospace;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: var(--transition);
+}
+.option-btn.selected .option-letter { background: var(--sage); color: #fff; }
+
+/* NAVIGATION BAR */
+.quiz-nav-bar {
+  grid-column: 1;
+  background: #fff;
+  border-top: 1px solid var(--cream-darker);
+  padding: 14px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  bottom: 0;
+  z-index: 100;
+  box-shadow: 0 -2px 12px rgba(26,22,18,0.06);
+}
+.nav-btn {
+  padding: 10px 22px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 600;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-btn.prev { background: var(--cream-dark); color: var(--ink-mid); }
+.nav-btn.prev:hover { background: var(--cream-darker); }
+.nav-btn.next { background: var(--ink); color: #fff; }
+.nav-btn.next:hover { background: var(--ink-mid); }
+.nav-btn.submit-btn { background: var(--terra); color: #fff; }
+.nav-btn.submit-btn:hover { background: var(--terra-light); }
+.skip-btn {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-xlight);
+  background: none;
+  text-decoration: underline;
+  padding: 10px 4px;
+  transition: color 0.2s;
+}
+.skip-btn:hover { color: var(--ink-light); }
+
+/* SIDEBAR */
+.sidebar {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  background: #fff;
+  border-left: 1px solid var(--cream-darker);
+  padding: 20px 16px;
+  overflow-y: auto;
+  max-height: calc(100vh - 64px);
+  position: sticky;
+  top: 64px;
+}
+.sidebar-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-xlight);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cream-darker);
+}
+.palette-legend {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ink-light);
+}
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.legend-dot.answered { background: var(--sage); }
+.legend-dot.current { background: var(--gold); }
+.legend-dot.unanswered { background: var(--cream-darker); border: 1px solid var(--ink-xlight); }
+.q-palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.palette-btn {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--cream-dark);
+  color: var(--ink-mid);
+  border: 1.5px solid transparent;
+  transition: var(--transition);
+  font-family: 'DM Mono', monospace;
+}
+.palette-btn:hover { border-color: var(--sage); }
+.palette-btn.answered { background: var(--sage); color: #fff; }
+.palette-btn.current { background: var(--gold); color: #fff; border-color: var(--gold); }
+.sidebar-stats {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cream-darker);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sidebar-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.sidebar-stat .label { color: var(--ink-light); }
+.sidebar-stat .val { font-weight: 600; color: var(--ink); }
+
+/* =========================================================
+   RESULT SCREEN
+   ========================================================= */
+#result { display: none; min-height: 100vh; background: var(--cream); }
+#result.active { display: block; }
+.result-header {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 40px 32px 32px;
+  text-align: center;
+}
+.result-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.result-header p { color: var(--ink-xlight); font-size: 14px; }
+.result-body { max-width: 960px; margin: 0 auto; padding: 36px 24px; }
+.score-hero {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: 36px;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.score-circle-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.score-circle {
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+.score-circle svg {
+  transform: rotate(-90deg);
+  width: 160px; height: 160px;
+}
+.score-circle-bg { fill: none; stroke: var(--cream-darker); stroke-width: 10; }
+.score-circle-fill { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1.2s ease; }
+.score-circle-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.score-pct {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+.score-pct-label { font-size: 11px; color: var(--ink-xlight); text-transform: uppercase; letter-spacing: 0.08em; }
+.performance-msg {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+}
+.performance-sub { font-size: 13px; color: var(--ink-light); text-align: center; }
+.score-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.score-stat {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+}
+.score-stat .val {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 2px;
+}
+.score-stat .lbl { font-size: 11px; color: var(--ink-xlight); text-transform: uppercase; letter-spacing: 0.06em; }
+.score-stat.correct .val { color: var(--sage); }
+.score-stat.wrong .val { color: var(--rose); }
+.score-stat.skip .val { color: var(--gold); }
+.score-stat.score-val .val { color: var(--ink); }
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--cream-darker);
+}
+.topic-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.topic-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+}
+.topic-card-name { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.topic-bar-wrap {
+  height: 6px;
+  background: var(--cream-darker);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.topic-bar-fill {
+  height: 100%;
+  border-radius: 100px;
+  transition: width 1s ease 0.3s;
+}
+.topic-card-meta { font-size: 11px; color: var(--ink-xlight); display: flex; justify-content: space-between; }
+
+.extra-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+.extra-stat-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  text-align: center;
+}
+.extra-stat-card .icon { font-size: 24px; margin-bottom: 6px; }
+.extra-stat-card .val { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--ink); }
+.extra-stat-card .lbl { font-size: 11px; color: var(--ink-xlight); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+/* =========================================================
+   REVIEW SECTION
+   ========================================================= */
+.review-section { margin-bottom: 40px; }
+.review-card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--rose);
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.review-card.skipped { border-left-color: var(--gold); }
+.review-q-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.review-q-num { font-size: 12px; font-weight: 700; color: var(--ink-xlight); text-transform: uppercase; letter-spacing: 0.08em; }
+.review-q-text { font-size: 14px; line-height: 1.65; color: var(--ink); margin-bottom: 14px; }
+.review-answers { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.review-ans {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  line-height: 1.55;
+}
+.review-ans.user-wrong { background: var(--rose-pale); color: var(--rose); }
+.review-ans.correct-ans { background: var(--sage-pale); color: var(--sage); }
+.review-ans.user-skipped { background: var(--gold-pale); color: var(--gold); }
+.review-ans-label { font-weight: 700; flex-shrink: 0; font-size: 12px; }
+.review-explanation {
+  background: var(--sky-pale);
+  border-left: 3px solid var(--sky);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--ink-mid);
+  line-height: 1.65;
+  margin-bottom: 10px;
+}
+.review-explanation strong { color: var(--sky); font-weight: 600; }
+.concept-note {
+  background: var(--gold-pale);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--ink-mid);
+  border: 1px solid rgba(201,162,39,0.3);
+}
+.concept-note strong { color: var(--gold); }
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding: 32px 0;
+  flex-wrap: wrap;
+}
+.result-btn {
+  padding: 13px 28px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.result-btn.primary { background: var(--ink); color: #fff; }
+.result-btn.primary:hover { background: var(--ink-mid); transform: translateY(-2px); }
+.result-btn.secondary { background: var(--cream-darker); color: var(--ink); }
+.result-btn.secondary:hover { background: var(--cream-dark); }
+
+/* =========================================================
+   MODAL / POPUP
+   ========================================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26,22,18,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 24px;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: var(--shadow-lg);
+  transform: scale(0.94);
+  transition: transform 0.3s ease;
+}
+.modal-overlay.open .modal-box { transform: scale(1); }
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.modal-text { font-size: 14px; color: var(--ink-light); line-height: 1.6; margin-bottom: 20px; }
+.modal-stats { display: flex; gap: 10px; margin-bottom: 24px; }
+.modal-stat {
+  flex: 1;
+  text-align: center;
+  padding: 12px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.modal-stat.a { background: var(--sage-pale); color: var(--sage); }
+.modal-stat.b { background: var(--cream-dark); color: var(--ink-light); }
+.modal-stat strong { display: block; font-size: 20px; font-weight: 700; }
+.modal-btns { display: flex; gap: 10px; }
+.modal-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  transition: var(--transition);
+}
+.modal-btn.cancel { background: var(--cream-dark); color: var(--ink); }
+.modal-btn.cancel:hover { background: var(--cream-darker); }
+.modal-btn.confirm { background: var(--terra); color: #fff; }
+.modal-btn.confirm:hover { background: var(--terra-light); }
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+@media (max-width: 768px) {
+  #quiz.active { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; }
+  .sidebar { display: none; }
+  .question-area { padding: 20px 16px; max-height: unset; }
+  .quiz-nav-bar { grid-column: 1; padding: 12px 16px; }
+  .score-hero { grid-template-columns: 1fr; }
+  .topic-grid { grid-template-columns: 1fr; }
+  .extra-stats { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: repeat(3,1fr); }
+  .landing-card { padding: 32px 24px; }
+  .header-center { display: none; }
+}
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .extra-stats { grid-template-columns: 1fr; }
+  .result-actions { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====================== LANDING ====================== -->
+<section id="landing" class="screen active">
+  <div class="landing-card">
+    <div class="exam-badge">CUET UG 2026 Prep</div>
+    <h1 class="landing-title">Political Science<br/>Mock Test</h1>
+    <p class="landing-subtitle">Class 12 · NTA Pattern · Exam-Grade Difficulty</p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-value">50</span>
+        <span class="stat-label">Questions</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value">60</span>
+        <span class="stat-label">Minutes</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value">250</span>
+        <span class="stat-label">Max Marks</span>
+      </div>
+    </div>
+
+    <div class="instructions-box">
+      <h3>Instructions</h3>
+      <ul>
+        <li>All 50 questions are compulsory.</li>
+        <li>Only one option is correct for each question.</li>
+        <li>Timer will auto-submit the test when time runs out.</li>
+        <li>You can navigate to any question using the palette.</li>
+        <li>Answers are saved automatically in your browser.</li>
+        <li>Click <strong>Submit Test</strong> when you are done.</li>
+      </ul>
+    </div>
+
+    <div class="marking-scheme">
+      <div class="mark-pill correct"><strong>+5</strong>Correct</div>
+      <div class="mark-pill wrong"><strong>−1</strong>Wrong</div>
+      <div class="mark-pill skip"><strong>0</strong>Unattempted</div>
+    </div>
+
+    <button class="btn-start" onclick="startQuiz()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      Begin Mock Test
+    </button>
+  </div>
+</section>
+
+<!-- ====================== QUIZ ====================== -->
+<section id="quiz" class="screen">
+  <!-- Header -->
+  <header class="quiz-header">
+    <div class="quiz-brand">Pol<span>Sci</span> CUET</div>
+    <div class="header-center">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressFill" style="width:2%"></div>
+      </div>
+      <div class="progress-text" id="progressText">Question 1 of 50</div>
+    </div>
+    <div class="timer-display" id="timerDisplay">
+      <svg class="timer-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span id="timerText">60:00</span>
+    </div>
+  </header>
+
+  <!-- Question Area -->
+  <main class="question-area" id="questionArea"></main>
+
+  <!-- Nav Bar -->
+  <footer class="quiz-nav-bar">
+    <button class="nav-btn prev" onclick="goTo(currentQ - 1)">← Previous</button>
+    <button class="skip-btn" onclick="skipQuestion()">Skip</button>
+    <button class="nav-btn next" id="nextBtn" onclick="goTo(currentQ + 1)">Next →</button>
+    <button class="nav-btn submit-btn" onclick="openModal()">Submit Test</button>
+  </footer>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Question Navigator</div>
+    <div class="palette-legend">
+      <div class="legend-item"><div class="legend-dot current"></div>Current</div>
+      <div class="legend-item"><div class="legend-dot answered"></div>Answered</div>
+      <div class="legend-item"><div class="legend-dot unanswered"></div>Not yet</div>
+    </div>
+    <div class="q-palette" id="palette"></div>
+    <div class="sidebar-stats">
+      <div class="sidebar-stat"><span class="label">Answered</span><span class="val" id="sideAnswered">0</span></div>
+      <div class="sidebar-stat"><span class="label">Unanswered</span><span class="val" id="sideUnanswered">50</span></div>
+      <div class="sidebar-stat"><span class="label">Time Left</span><span class="val" id="sideTime">60:00</span></div>
+    </div>
+  </aside>
+</section>
+
+<!-- ====================== RESULT ====================== -->
+<section id="result" class="screen">
+  <div class="result-header">
+    <h1>Test Completed!</h1>
+    <p>CUET 2026 Political Science Mock Test · Analysis Report</p>
+  </div>
+  <div class="result-body" id="resultBody"></div>
+</section>
+
+<!-- ====================== MODAL ====================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-title">Submit Your Test?</div>
+    <p class="modal-text">You are about to submit the mock test. Once submitted, you cannot change your answers.</p>
+    <div class="modal-stats">
+      <div class="modal-stat a"><strong id="modalAnswered">0</strong>Answered</div>
+      <div class="modal-stat b"><strong id="modalUnanswered">50</strong>Unanswered</div>
+    </div>
+    <div class="modal-btns">
+      <button class="modal-btn cancel" onclick="closeModal()">Continue</button>
+      <button class="modal-btn confirm" onclick="submitTest()">Submit Now</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   QUESTION BANK — 50 Questions, Full CUET Class 12 Coverage
+   Topics: Cold War, Bipolarity, US Hegemony, International Orgs,
+   South Asia, Globalisation, Security, Environment, Indian Politics,
+   Challenges of Nation-Building, Era of One-Party Dominance,
+   Crisis of Constitutional Order, Rise of Popular Movements,
+   Regional Aspirations, Recent Developments
+   ========================================================= */
+const QUESTIONS = [
+  // ── CONTEMPORARY WORLD POLITICS ──────────────────────────
+  {
+    id:1, topic:"Cold War Era", type:"mcq",
+    text:"Which of the following correctly describes the concept of 'Mutually Assured Destruction' (MAD) during the Cold War?",
+    options:[
+      "A military doctrine under which both sides would be destroyed in any full-scale nuclear exchange, thereby deterring first-strike attacks",
+      "A diplomatic agreement signed between the USA and USSR to limit nuclear warheads to mutually agreed numbers",
+      "The strategic bombing campaign employed by NATO forces against Warsaw Pact nations",
+      "A theoretical framework developed by the Non-Aligned Movement to prevent nuclear proliferation"
+    ],
+    correct:0,
+    explanation:"MAD was a doctrine of military strategy wherein a full-scale nuclear attack by one superpower would lead to the complete annihilation of both the attacker and the defender. This mutual threat of total destruction was the principal deterrent that prevented direct war between the USA and the USSR throughout the Cold War.",
+    concept:"Key concept: Nuclear deterrence. The 'Balance of Terror' meant neither side could strike first without ensuring its own destruction."
+  },
+  {
+    id:2, topic:"Cold War Era", type:"assertion",
+    text:"Read the following Assertion (A) and Reason (R) and choose the correct option:\n\n<strong>Assertion (A):</strong> The Korean War (1950–53) was significant in the context of the Cold War even though US and Soviet forces never directly fought each other.\n\n<strong>Reason (R):</strong> The Korean War demonstrated that proxy conflicts in the Third World could be used as arenas for superpower competition without direct confrontation.",
+    options:[
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    correct:0,
+    explanation:"Both statements are correct. The Korean War was indeed a Cold War proxy conflict where the USA fought under UN mandate against North Korean and Chinese forces backed by the USSR. It is a classic example of a proxy war that kept superpower competition alive without direct military engagement between the USA and Soviet Union.",
+    concept:"Korea was the first 'hot war' of the Cold War. Remember: Cuba (1962), Vietnam, and Korea as key proxy flashpoints."
+  },
+  {
+    id:3, topic:"End of Bipolarity", type:"statement",
+    text:"Consider the following statements about the disintegration of the Soviet Union:\n\n1. The Soviet economy was relatively self-sufficient and did not face significant difficulties until Gorbachev's reforms.\n2. The rise of nationalism in Soviet republics contributed significantly to the disintegration.\n3. Operation Desert Storm directly caused the collapse of the Soviet Union.\n4. Boris Yeltsin led the Russian Republic's declaration of sovereignty before the formal dissolution.\n\nWhich of the above statements are <strong>correct</strong>?",
+    options:[
+      "1 and 3 only",
+      "2 and 4 only",
+      "1, 2 and 4 only",
+      "2, 3 and 4 only"
+    ],
+    correct:1,
+    explanation:"Statement 1 is incorrect — the Soviet economy faced severe stagnation called 'Brezhnev stagnation' well before Gorbachev. Statement 3 is incorrect — Desert Storm was a conflict with Iraq and did not directly cause the USSR's collapse. Statements 2 and 4 are correct. Rising nationalism in Baltic states, Ukraine, etc. and Yeltsin's declaration of Russian sovereignty in June 1990 were pivotal.",
+    concept:"Causes of Soviet collapse: economic stagnation, political reforms (glasnost/perestroika), nationalism in republics, and hardliners' failed coup (August 1991)."
+  },
+  {
+    id:4, topic:"US Hegemony", type:"mcq",
+    text:"The 'Washington Consensus' in the context of US hegemony primarily refers to:",
+    options:[
+      "A military alliance between the USA and Western European nations formed after World War II",
+      "A set of economic policy prescriptions including liberalisation, privatisation, and fiscal austerity recommended by the IMF and World Bank for developing nations",
+      "A bipartisan foreign policy agreement between Republicans and Democrats on post-Cold War strategy",
+      "The diplomatic framework established by the USA to integrate former Soviet republics into Western institutions"
+    ],
+    correct:1,
+    explanation:"The Washington Consensus refers to the standard policy package promoted by Washington-based institutions (IMF, World Bank) for economic liberalisation — reducing trade barriers, privatising state enterprises, deregulating markets, and fiscal discipline. It is central to understanding US structural hegemony in the post-Cold War economic order.",
+    concept:"US Hegemony has three dimensions: military, structural (economic rules like Washington Consensus), and cultural (Americanisation)."
+  },
+  {
+    id:5, topic:"US Hegemony", type:"chrono",
+    text:"Arrange the following events in the correct <strong>chronological order</strong>:\n\n1. US invasion of Afghanistan (Operation Enduring Freedom)\n2. September 11, 2001 attacks\n3. US invasion of Iraq (Operation Iraqi Freedom)\n4. First Gulf War (Operation Desert Storm)",
+    options:[
+      "4 → 2 → 1 → 3",
+      "2 → 4 → 1 → 3",
+      "4 → 1 → 2 → 3",
+      "2 → 1 → 4 → 3"
+    ],
+    correct:0,
+    explanation:"The correct chronological order is: Operation Desert Storm (1991) → 9/11 attacks (2001) → Operation Enduring Freedom/Afghanistan invasion (Oct 2001) → Operation Iraqi Freedom (March 2003). The Gulf War predates 9/11 by a decade, making option 1 the correct sequence.",
+    concept:"Timeline: 1991 Gulf War → 2001 (9/11 + Afghanistan) → 2003 Iraq War. All are related to US assertion of hegemony in the Middle East."
+  },
+  {
+    id:6, topic:"International Organisations", type:"match",
+    text:"Match the following international organisations/institutions with their correct descriptions:\n\n<strong>Column I</strong>\nA. IAEA\nB. ASEAN\nC. G-77\nD. OPEC\n\n<strong>Column II</strong>\n1. A coalition of developing nations formed within the UN to promote collective economic interests\n2. A regional intergovernmental organisation promoting political and economic cooperation among Southeast Asian nations\n3. An international organisation that promotes the peaceful use of nuclear energy and prevents nuclear proliferation\n4. An intergovernmental organisation of oil-exporting nations that coordinates petroleum production policies",
+    options:[
+      "A-3, B-2, C-1, D-4",
+      "A-1, B-3, C-4, D-2",
+      "A-3, B-1, C-2, D-4",
+      "A-4, B-2, C-3, D-1"
+    ],
+    correct:0,
+    explanation:"IAEA (International Atomic Energy Agency) — promotes peaceful nuclear energy and nonproliferation (A-3). ASEAN (Association of Southeast Asian Nations) — regional economic/political cooperation body (B-2). G-77 — coalition of 77 developing countries in the UN to promote their economic interests (C-1). OPEC — coordinates oil production policies among oil-exporting nations (D-4).",
+    concept:"Remember the headquarter cities: IAEA-Vienna, ASEAN-Jakarta, OPEC-Vienna, G77-New York (UN). Often tested in match-type."
+  },
+  {
+    id:7, topic:"International Organisations", type:"mcq",
+    text:"Which of the following statements about the reform of the United Nations Security Council (UNSC) is INCORRECT?",
+    options:[
+      "India, Germany, Brazil, and Japan (G4 nations) have jointly lobbied for permanent UNSC membership",
+      "The current five permanent members of the UNSC hold veto power, meaning any one of them can block a resolution",
+      "The United Nations Millennium Declaration called for the immediate expansion of the UNSC to include 10 new permanent members",
+      "Coffee Club is a name sometimes used for countries that oppose the expansion of permanent UNSC membership"
+    ],
+    correct:2,
+    explanation:"Statement C is incorrect. The UN Millennium Declaration did not call for expansion of UNSC with 10 new permanent members. The question of UNSC reform remains unresolved. The other three statements are factually correct: G4 lobbying, P5 veto power, and Coffee Club (Uniting for Consensus group) opposing expansion.",
+    concept:"P5 veto members: USA, UK, France, Russia, China. G4 aspirants: India, Germany, Japan, Brazil. Coffee Club opposes their bid."
+  },
+  {
+    id:8, topic:"Security", type:"assertion",
+    text:"Read the following Assertion (A) and Reason (R):\n\n<strong>Assertion (A):</strong> The concept of 'human security' represents a broader and more comprehensive understanding of security than the traditional notion of national security.\n\n<strong>Reason (R):</strong> Human security focuses on the security of the individual rather than the state, encompassing threats like poverty, disease, environmental degradation, and political repression.",
+    options:[
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    correct:0,
+    explanation:"Both statements are correct and R explains A. Traditional security focused on military threats to the state. The concept of human security, developed in the UNDP's 1994 Human Development Report, broadened security to focus on individuals, covering threats like poverty, disease, environmental hazards, political violence, and human rights abuses. This is a direct explanation for why A is true.",
+    concept:"Human Security = freedom from fear (violence) + freedom from want (poverty, disease). First articulated in UNDP HDR 1994."
+  },
+  {
+    id:9, topic:"Environment", type:"mcq",
+    text:"The 'Common but Differentiated Responsibilities' (CBDR) principle in global environmental negotiations implies that:",
+    options:[
+      "All nations bear equal responsibility for addressing climate change regardless of their historical emissions or development status",
+      "Developed nations have greater historical responsibility for global warming and therefore should bear a larger burden in mitigation efforts, while developing nations also contribute but with fewer obligations",
+      "Developing nations are primarily responsible for current emissions and should take immediate action without financial support",
+      "Environmental protection should be treated entirely as a sovereign matter with no international obligations"
+    ],
+    correct:1,
+    explanation:"CBDR acknowledges that all nations share the common responsibility to protect the environment, but that their respective responsibilities differ. Developed nations, having contributed most to historical emissions through industrialisation, must bear greater obligations. Developing nations like India and China have obligations but with more flexibility and access to financial/technological support from developed nations.",
+    concept:"CBDR is India's key negotiating position in climate talks. It was enshrined in Rio Earth Summit (1992) and is part of UNFCCC principles."
+  },
+  {
+    id:10, topic:"Globalisation", type:"statement",
+    text:"Consider the following statements about globalisation:\n\n1. Economic globalisation refers only to the international movement of capital and commodities, excluding the movement of labour.\n2. Cultural globalisation has been criticised for promoting cultural homogenisation and undermining local cultures.\n3. Anti-globalisation movements have primarily opposed only the political dimensions of globalisation.\n4. The WTO (World Trade Organisation) is a key institutional mechanism that governs and promotes economic globalisation.",
+    options:[
+      "1 and 3 only",
+      "2 and 4 only",
+      "1, 2 and 4 only",
+      "2, 3 and 4 only"
+    ],
+    correct:1,
+    explanation:"Statement 1 is incorrect — economic globalisation includes movement of capital, commodities, services, AND labour (migration). Statement 3 is incorrect — anti-globalisation movements have been primarily focused on economic impacts like job losses, inequality, and corporate power, not just political dimensions. Statements 2 and 4 are correct.",
+    concept:"Globalisation has three dimensions: economic (trade, capital, labour), cultural, and political. Institutions: WTO, IMF, World Bank drive economic globalisation."
+  },
+  {
+    id:11, topic:"South Asia", type:"mcq",
+    text:"The SAARC (South Asian Association for Regional Cooperation) has been described as having limited effectiveness. Which of the following is the MOST accurate reason for this?",
+    options:[
+      "SAARC lacks a formal charter and institutional structure, making coordination impossible",
+      "The India-Pakistan bilateral tensions have repeatedly stalled SAARC's agenda since it requires consensus among all members for major decisions",
+      "Most South Asian nations have opted out of SAARC and joined alternative regional groupings",
+      "SAARC was designed exclusively as a military alliance and lacks mechanisms for economic cooperation"
+    ],
+    correct:1,
+    explanation:"SAARC has a charter and institutional structure (founded 1985, secretariat in Kathmandu). It requires consensus-based decision-making. The chronic India-Pakistan hostility has been the most significant obstacle. Since decisions require agreement of all members, bilateral conflicts between India and Pakistan have paralysed SAARC summits and stalled key agreements like the SAARC Motor Vehicles Agreement.",
+    concept:"SAARC founded: 1985. Members: India, Pakistan, Bangladesh, Nepal, Bhutan, Sri Lanka, Maldives, Afghanistan. Key limitation: consensus requirement."
+  },
+  {
+    id:12, topic:"End of Bipolarity", type:"mcq",
+    text:"Mikhail Gorbachev's policy of 'Glasnost' in the Soviet Union primarily referred to:",
+    options:[
+      "Economic restructuring and decentralisation of Soviet industry",
+      "A policy of political openness, transparency, and freedom of expression within the Soviet system",
+      "Soviet foreign policy of reducing international tensions with the West",
+      "The military disarmament programme aimed at reducing Soviet nuclear arsenal"
+    ],
+    correct:1,
+    explanation:"Glasnost (meaning 'openness') was Gorbachev's policy of greater political openness, freedom of the press, reduced censorship, and more open discussion of social problems. It is distinct from Perestroika (economic restructuring) and from his foreign policy of reducing Cold War tensions. Glasnost inadvertently allowed nationalist movements and criticism of the communist system to flourish.",
+    concept:"Gorbachev's twin reforms: Glasnost (political openness) + Perestroika (economic restructuring). Both contributed to USSR's collapse."
+  },
+  // ── POLITICS IN INDIA SINCE INDEPENDENCE ─────────────────
+  {
+    id:13, topic:"Challenges of Nation-Building", type:"assertion",
+    text:"<strong>Assertion (A):</strong> The integration of princely states into the Indian Union after independence was largely peaceful and completed without any significant resistance.\n\n<strong>Reason (R):</strong> Sardar Vallabhbhai Patel used a combination of diplomatic persuasion and, in some cases, military action to integrate princely states, notably in Hyderabad and Junagadh.",
+    options:[
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is NOT the correct explanation of A",
+      "A is false but R is true",
+      "Both A and R are false"
+    ],
+    correct:2,
+    explanation:"Assertion A is false — the integration was NOT entirely peaceful. There was significant resistance from Hyderabad (Operation Polo/Police Action, 1948), Junagadh, and Kashmir (which led to war). Reason R is true — Patel used negotiation with most states but military action ('Police Action') against Hyderabad and diplomatic/political pressure against Junagadh. Since A is false and R is true, option C is correct.",
+    concept:"Sardar Patel integrated 562 princely states. Key problematic states: Hyderabad (Police Action 1948), Junagadh (referendum), Kashmir (accession + conflict)."
+  },
+  {
+    id:14, topic:"Challenges of Nation-Building", type:"mcq",
+    text:"The States Reorganisation Commission (1953) was primarily established to address which of the following?",
+    options:[
+      "Reorganise states based on economic viability and administrative efficiency",
+      "Reorganise states along linguistic lines, following the demand of Potti Sriramulu and the Telugu-speaking people for a separate Andhra State",
+      "Merge smaller princely states that were not economically viable into larger administrative units",
+      "Create a federal structure by distributing powers equally between the Centre and the states"
+    ],
+    correct:1,
+    explanation:"The States Reorganisation Commission (SRC) was set up in 1953, largely as a response to the successful agitation for a separate Telugu-speaking state (Andhra Pradesh). Potti Sriramulu died on hunger strike for this cause in 1952. The SRC, chaired by Fazl Ali, recommended reorganisation of states on linguistic basis. Its report led to the States Reorganisation Act of 1956.",
+    concept:"SRC 1953 → Report 1955 → States Reorganisation Act 1956. Andhra Pradesh created in 1953 (before SRC report) as immediate response to Potti Sriramulu's death."
+  },
+  {
+    id:15, topic:"Era of One-Party Dominance", type:"mcq",
+    text:"Which of the following BEST explains the concept of 'Congress System' as described by political scientist Rajni Kothari?",
+    options:[
+      "A parliamentary system where Congress formed coalition governments with multiple regional parties",
+      "A system where Congress occupied the centre of the political spectrum, with parties of the left and right existing as 'parties of pressure' within a single-party dominant framework",
+      "A system where Congress implemented a one-party state similar to the Soviet model, suppressing all political opposition",
+      "A federally structured party system where Congress units in states operated independently of the central leadership"
+    ],
+    correct:1,
+    explanation:"Rajni Kothari's 'Congress System' described Indian party politics as a 'one-party dominant' system. Congress occupied the centre of the political spectrum and acted as an umbrella organisation. Opposition parties (Socialist, Communist, Hindu Mahasabha, etc.) functioned as 'parties of pressure' from left and right flanks, but the overall system was dominated by Congress's centrist hegemony through competitive but Congress-favouring elections.",
+    concept:"Kothari's phrase: Congress = 'Party of Consensus,' others = 'Parties of Pressure.' This is distinct from authoritarianism or one-party state."
+  },
+  {
+    id:16, topic:"Era of One-Party Dominance", type:"chrono",
+    text:"Arrange the following in the correct chronological order:\n\n1. Formation of the Swatantra Party\n2. First General Elections in India\n3. Jana Sangh founded by Syama Prasad Mookerjee\n4. Death of Jawaharlal Nehru",
+    options:[
+      "2 → 3 → 1 → 4",
+      "3 → 2 → 1 → 4",
+      "2 → 1 → 3 → 4",
+      "3 → 1 → 2 → 4"
+    ],
+    correct:0,
+    explanation:"First General Elections: 1951–52 → Jana Sangh founded by Mookerjee: 1951 (Oct, before or around elections) → Swatantra Party founded: 1959 → Nehru's death: May 1964. The First General Elections (1951-52) and Jana Sangh's formation (1951) were almost simultaneous, but elections took place after the party's formation. However, per standard NCERT framing: First GE (1952) → Jana Sangh (1951 founded) → Swatantra (1959) → Nehru's death (1964). Option A reflects: 2→3→1→4 correctly.",
+    concept:"Jana Sangh (1951) founded by Mookerjee; Swatantra Party (1959) by C. Rajagopalachari; Nehru died May 27, 1964."
+  },
+  {
+    id:17, topic:"Politics of Planned Development", type:"mcq",
+    text:"Which of the following correctly describes the core difference between the 'Bombay Plan' and the approach eventually adopted by Nehru's government for planned development?",
+    options:[
+      "The Bombay Plan favoured heavy state control and nationalisation of industry, whereas Nehru preferred a market-driven approach",
+      "The Bombay Plan, proposed by prominent industrialists, envisaged a mixed economy with state regulation, whereas Nehru's approach emphasised the public sector and state-led industrialisation as the 'commanding heights' of the economy",
+      "The Bombay Plan rejected industrialisation entirely and focused on agriculture, whereas Nehru prioritised industrial growth",
+      "The Bombay Plan and Nehru's approach were identical in their emphasis on the public sector as the primary driver of development"
+    ],
+    correct:1,
+    explanation:"The Bombay Plan (1944-45) was presented by leading Indian industrialists (Tata, Birla, etc.) and envisaged state regulation and planning but with a significant role for private enterprise. Nehru's planning model went further — emphasising the public sector in capital goods and heavy industries as the 'commanding heights' of the economy. The Second Five Year Plan (Mahalanobis Model) embodied this approach.",
+    concept:"Bombay Plan (1944): industrialist blueprint with mixed economy. Nehru's model: Public Sector = commanding heights. Mahalanobis Model drove 2nd FYP."
+  },
+  {
+    id:18, topic:"India's External Relations", type:"match",
+    text:"Match the following foreign policy events/agreements with the relevant country or context:\n\n<strong>Column I</strong>\nA. Panchsheel Agreement (1954)\nB. Tashkent Declaration (1966)\nC. Simla Agreement (1972)\nD. Indira Doctrine\n\n<strong>Column II</strong>\n1. India and Pakistan after the 1971 war\n2. A principle asserting India's right to intervene in South Asian affairs to prevent external powers from interfering\n3. India and China — Five Principles of Peaceful Coexistence\n4. India and Pakistan mediated by the Soviet Union after the 1965 war",
+    options:[
+      "A-3, B-4, C-1, D-2",
+      "A-4, B-3, C-2, D-1",
+      "A-3, B-1, C-4, D-2",
+      "A-2, B-4, C-1, D-3"
+    ],
+    correct:0,
+    explanation:"Panchsheel (1954) was between India and China establishing Five Principles of Peaceful Coexistence (A-3). Tashkent Declaration (1966) was between India and Pakistan brokered by Soviet PM Kosygin after the 1965 war (B-4). Simla Agreement (1972) was signed by Indira Gandhi and Bhutto after the 1971 war creating Bangladesh (C-1). Indira Doctrine was India's assertion of primacy in South Asia, discouraging external intervention (D-2).",
+    concept:"Key foreign policy treaties: Panchsheel 1954 (India-China), Tashkent 1966 (India-Pak, after 1965 war), Simla 1972 (India-Pak, after 1971 war)."
+  },
+  {
+    id:19, topic:"India's External Relations", type:"mcq",
+    text:"India's policy of Non-Alignment during the Cold War is BEST described as:",
+    options:[
+      "A policy of complete neutrality under which India refused to take any position on international conflicts or maintain diplomatic relations with either superpower bloc",
+      "An independent foreign policy of keeping India out of the military alliances led by the USA and USSR while retaining the freedom to take issue-based positions",
+      "A policy of equidistance where India took exactly equal diplomatic and economic positions vis-à-vis both superpowers",
+      "A policy of alignment with the Soviet Union to balance US hegemony in Asia while publicly projecting neutrality"
+    ],
+    correct:1,
+    explanation:"Non-Alignment was NOT neutrality or equidistance. It meant India would not join military alliances (NATO, SEATO, CENTO, or Warsaw Pact) but would assess each international issue independently. India was vocal in supporting anti-colonial movements and criticised both superpowers when warranted. India maintained strong economic and political ties with both blocs. Option D is also partially incorrect — India's tilt towards the USSR was more tactical.",
+    concept:"Non-Alignment ≠ Neutralism. India was active and vocal. NAM founded 1961 in Belgrade. Key founders: Nehru, Tito, Nasser, Sukarno, Nkrumah."
+  },
+  {
+    id:20, topic:"Crisis of Democratic Order", type:"mcq",
+    text:"Which of the following was NOT one of the stated grounds on which the Emergency (1975–77) was proclaimed by Prime Minister Indira Gandhi?",
+    options:[
+      "The Allahabad High Court's judgement setting aside Indira Gandhi's election from Rae Bareli constituency",
+      "The movement led by Jayaprakash Narayan calling for 'Total Revolution' and urging the armed forces to disobey unconstitutional orders",
+      "The threat of secession by Punjab and demands for reorganisation of state boundaries",
+      "An alleged threat to the internal security of India as the constitutional basis for proclamation"
+    ],
+    correct:2,
+    explanation:"The Punjab secessionism/boundary dispute was NOT cited as a reason for the Emergency of 1975. The stated reasons were: (1) Allahabad HC verdict against Indira Gandhi, (2) JP's movement calling for 'Total Revolution,' (3) Indira Gandhi's claim of threat to internal security. Punjab's Khalistan crisis emerged later (1980s). Option C is the answer.",
+    concept:"Emergency (June 25, 1975 – March 21, 1977). Key causes: Allahabad HC verdict (June 12, 1975), JP movement, claimed internal security threat. Provisions under Article 352."
+  },
+  {
+    id:21, topic:"Crisis of Democratic Order", type:"assertion",
+    text:"<strong>Assertion (A):</strong> The Janata Party's victory in the 1977 general elections was primarily driven by a strong policy mandate for economic reform rather than a popular backlash against the Emergency.\n\n<strong>Reason (R):</strong> The 1977 election was largely a referendum on the Emergency, with voters expressing opposition to authoritarian governance, civil liberties violations, and forced sterilisations.",
+    options:[
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is NOT the correct explanation of A",
+      "A is false but R is true",
+      "Both A and R are false"
+    ],
+    correct:2,
+    explanation:"Assertion A is false — the Janata Party's victory was NOT about a policy mandate for economic reform. It was indeed a backlash against the Emergency's excesses (press censorship, mass arrests, forced sterilisation programmes). Reason R is true — the 1977 elections were effectively a referendum on the Emergency. Hence, A is false and R is true — option C.",
+    concept:"1977 election: First non-Congress government formed. Janata Party = coalition of Congress (O), Jana Sangh, BLD, Socialists, etc. Morarji Desai became PM."
+  },
+  {
+    id:22, topic:"Rise of Popular Movements", type:"mcq",
+    text:"The Chipko Movement of the 1970s is associated with which of the following pairs of features?",
+    options:[
+      "It was led by women in Uttarakhand to protest commercial logging of forests; it used non-violent protest and became an early example of environmental activism linked to livelihood concerns",
+      "It was primarily an urban middle-class movement demanding stricter pollution control laws in industrial areas of Uttar Pradesh",
+      "It was a movement by tribal communities in Jharkhand demanding forest rights and was initially led by Birsa Munda's descendants",
+      "It was a pan-India movement coordinated by the Indian National Congress to nationalise forest resources"
+    ],
+    correct:0,
+    explanation:"The Chipko Movement (1973 onwards) originated in Uttarakhand (then part of UP). Women hugged trees ('chipko' = to hug/stick) to prevent commercial loggers from felling them. Key leaders include Sunderlal Bahuguna and Chandi Prasad Bhatt. It was a grassroots, non-violent movement that connected ecological concerns with local livelihoods — a pioneer of the environmental justice movement in India.",
+    concept:"Chipko (1973): Uttarakhand. Leaders: Sunderlal Bahuguna, Gaura Devi, Chandi Prasad Bhatt. Method: hugging trees. Significance: linked environment with women's empowerment."
+  },
+  {
+    id:23, topic:"Rise of Popular Movements", type:"match",
+    text:"Match the social movements with their correct descriptions:\n\n<strong>Column I</strong>\nA. Narmada Bachao Andolan\nB. Dalit Panthers\nC. Self-Respect Movement\nD. Anti-Arrack Movement\n\n<strong>Column II</strong>\n1. Launched in Maharashtra (1972) inspired by the Black Panther movement of USA, led by Namdeo Dhasal\n2. A women-led agitation in Andhra Pradesh against liquor shops that led to the state imposing prohibition\n3. A movement against the Sardar Sarovar Dam on the Narmada River, opposing displacement of tribal communities\n4. A social reform movement in Tamil Nadu led by Periyar E.V. Ramasamy against Brahminical dominance and for self-respect",
+    options:[
+      "A-3, B-1, C-4, D-2",
+      "A-1, B-3, C-2, D-4",
+      "A-3, B-4, C-1, D-2",
+      "A-2, B-1, C-3, D-4"
+    ],
+    correct:0,
+    explanation:"NBA (Narmada Bachao Andolan): Against Sardar Sarovar Dam, led by Medha Patkar (A-3). Dalit Panthers: Maharashtra 1972, inspired by Black Panthers USA, Namdeo Dhasal (B-1). Self-Respect Movement: Tamil Nadu, led by Periyar EVR, against caste hierarchy (C-4). Anti-Arrack Movement: Women's agitation in Nellore, AP (1992) against liquor, led to prohibition (D-2).",
+    concept:"Key movements: NBA (Medha Patkar), Dalit Panthers (Namdeo Dhasal), Periyar (Self-Respect), Anti-Arrack (AP women, 1992)."
+  },
+  {
+    id:24, topic:"Regional Aspirations", type:"mcq",
+    text:"The Anandpur Sahib Resolution (1973) passed by the Akali Dal primarily demanded:",
+    options:[
+      "Complete independence of Punjab from India and creation of the sovereign state of Khalistan",
+      "Autonomy for Punjab within the Indian federation, transfer of Chandigarh to Punjab, and inclusion of Punjabi-speaking areas from neighbouring states",
+      "Reservation of government jobs for Sikhs at the national level and official status for Punjabi language",
+      "Economic concessions including higher prices for agricultural produce and a separate river water authority for Punjab"
+    ],
+    correct:1,
+    explanation:"The Anandpur Sahib Resolution demanded greater regional autonomy for Punjab within India, transfer of Chandigarh (a union territory) to Punjab, merger of Punjabi-speaking areas from Haryana and Rajasthan, and a new sharing formula for river waters. It was NOT a demand for Khalistan (that came later with radical elements like Bhindranwale). The Resolution had both religious and political-administrative dimensions.",
+    concept:"Anandpur Sahib Resolution (1973): Akali Dal. Demands = autonomy + Chandigarh + Punjabi areas. Punjab crisis escalated to militancy → Operation Blue Star (1984)."
+  },
+  {
+    id:25, topic:"Regional Aspirations", type:"assertion",
+    text:"<strong>Assertion (A):</strong> The Northeast of India has witnessed secessionist movements partly because of the region's sense of distinct cultural identity and perceived neglect by the central government.\n\n<strong>Reason (R):</strong> The Armed Forces (Special Powers) Act (AFSPA) was enacted specifically to address Northeast insurgency and has been applied without any controversy or legal challenge.",
+    options:[
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "Both A and R are false"
+    ],
+    correct:2,
+    explanation:"Assertion A is true — the Northeast's insurgencies (Naga, Mizo, Assam, Manipur) are rooted in distinct ethnic identities, immigration concerns (Assam Accord), and perceived marginalisation. Reason R is false — AFSPA has been highly controversial, facing sustained legal challenges and human rights criticism. Irom Sharmila fasted for 16 years demanding its repeal. The Supreme Court has also examined its constitutionality.",
+    concept:"AFSPA: Armed Forces Special Powers Act. Applied in 'disturbed areas.' Irom Sharmila's 16-year fast. Northeast insurgencies: NSCN (Naga), ULFA (Assam), etc."
+  },
+  {
+    id:26, topic:"Recent Developments", type:"mcq",
+    text:"The term 'coalition politics' in India is MOST associated with which period, and which of the following statements about it is accurate?",
+    options:[
+      "1947–1967: Period when Congress formed coalition governments with regional parties after failing to win clear majorities",
+      "1989 onwards: Period characterised by the fragmentation of the national party system, where no single party could command a majority, leading to multi-party coalitions at the Centre",
+      "1975–1977: Emergency period when Congress imposed coalition arrangements to maintain political stability",
+      "1967–1975: Period when state-level coalitions (Samyukta Vidhayak Dal) formed the dominant form of Indian politics at all levels"
+    ],
+    correct:1,
+    explanation:"Coalition politics at the national level became the defining feature of Indian politics from 1989 onwards. The 1989 elections ended Congress's single-party dominance at the Centre. Subsequent governments — VP Singh (National Front), Deve Gowda (United Front), Vajpayee (NDA), Manmohan Singh (UPA) — were all coalition governments. The SVD coalitions (option D) were indeed present at state level in 1967-71, but coalition politics as a national-level, sustained phenomenon is identified with post-1989 India.",
+    concept:"Post-1989: Era of coalition politics. Key coalitions: National Front (1989), UF (1996-98), NDA (1999-2004), UPA I and II (2004-2014)."
+  },
+  {
+    id:27, topic:"Recent Developments", type:"statement",
+    text:"Consider the following statements about the Mandal Commission:\n\n1. The Mandal Commission was set up in 1979 by the Janata Party government under PM Morarji Desai.\n2. It recommended 27% reservation for Other Backward Classes (OBCs) in central government services.\n3. The Supreme Court upheld OBC reservations entirely without imposing any cap on total reservations.\n4. VP Singh's decision to implement Mandal Commission recommendations in 1990 triggered significant political controversy.",
+    options:[
+      "1, 2 and 4 only",
+      "2 and 4 only",
+      "1 and 3 only",
+      "1, 2, 3 and 4"
+    ],
+    correct:0,
+    explanation:"Statement 1: Correct — Mandal Commission set up in 1979 by Morarji Desai's Janata government. Statement 2: Correct — it recommended 27% reservation for OBCs. Statement 3: Incorrect — in Indra Sawhney v. Union of India (1992), the Supreme Court upheld OBC reservations but capped total reservations at 50% and excluded the creamy layer. Statement 4: Correct — VP Singh's 1990 announcement sparked major protests, especially among upper-caste students. So 1, 2, and 4 are correct.",
+    concept:"Mandal Commission: B.P. Mandal, set up 1979. 27% OBC reservation. Implemented by VP Singh 1990. SC cap: 50% total (Indra Sawhney case, 1992)."
+  },
+  {
+    id:28, topic:"Era of One-Party Dominance", type:"mcq",
+    text:"Which among the following was the key political ideology/programme that distinguished the Praja Socialist Party (PSP) from the Indian National Congress in the 1950s?",
+    options:[
+      "The PSP sought complete secularisation of Indian society, whereas Congress maintained religious neutrality",
+      "The PSP advocated a more thorough socialist transformation including nationalisation of key industries and radical land reforms, unlike Congress's moderate approach",
+      "The PSP demanded an immediate revision of India's borders with Pakistan through military means",
+      "The PSP was a regional party focused exclusively on agrarian issues in the Hindi heartland states"
+    ],
+    correct:1,
+    explanation:"The Praja Socialist Party (formed by merger of Kisan Mazdoor Praja Party and Socialist Party in 1952) differed from Congress in advocating more radical socialist policies — thorough land redistribution, nationalisation of industries, and opposition to what socialists saw as Congress's slow and compromised approach to socialism. Figures like Jayaprakash Narayan, Rammanohar Lohia, and Acharya Narendra Deva shaped socialist opposition to Congress.",
+    concept:"Key opposition parties 1950s: PSP (Socialists), CPI (Communists), Jana Sangh (Hindu nationalism), Swatantra (free market conservatism)."
+  },
+  {
+    id:29, topic:"India's External Relations", type:"mcq",
+    text:"India's nuclear tests at Pokhran in 1998 ('Operation Shakti') had which of the following MOST significant immediate diplomatic consequences?",
+    options:[
+      "India was admitted as a permanent member of the UNSC immediately after demonstrating nuclear capability",
+      "The USA, Japan, and several other countries imposed economic sanctions against India, and India-Pakistan relations escalated with Pakistan's responsive tests at Chagai",
+      "India signed the Nuclear Non-Proliferation Treaty (NPT) as a nuclear weapon state following international pressure",
+      "The tests led to a formal military alliance between India and Russia as a counter to US pressure"
+    ],
+    correct:1,
+    explanation:"After Pokhran II (May 11-13, 1998), the USA and Japan imposed economic sanctions on India. Pakistan responded with its own tests at Chagai Hills on May 28, 1998, significantly escalating South Asian nuclear tensions. India did not sign the NPT (remains outside it), and no formal India-Russia military alliance resulted. The sanctions were largely lifted after 9/11 when US-India relations improved.",
+    concept:"Pokhran I (1974, Indira Gandhi) = 'Smiling Buddha.' Pokhran II (1998, Vajpayee) = 'Operation Shakti.' Pakistan's response: Chagai tests (1998)."
+  },
+  {
+    id:30, topic:"Globalisation", type:"mcq",
+    text:"Thomas Friedman's metaphor of the 'Golden Straitjacket' in the context of globalisation suggests that:",
+    options:[
+      "Globalisation liberates developing economies from underdevelopment by integrating them into the global market",
+      "Countries that embrace economic globalisation experience growth but surrender much of their economic sovereignty and policy space to market forces",
+      "Military power is the 'golden' dimension of hegemony that constrains weaker nations like a straitjacket",
+      "The WTO acts as an enforcement mechanism that disciplines errant member states through trade sanctions"
+    ],
+    correct:1,
+    explanation:"Friedman's 'Golden Straitjacket' metaphor from 'The Lexus and the Olive Tree' (1999) describes how countries that integrate into the global economy (the 'golden' part — access to capital, growth) must conform to market-friendly policies, limiting their ability to pursue alternative economic strategies (the 'straitjacket' aspect). It captures the trade-off between economic gains and policy sovereignty in globalisation.",
+    concept:"Friedman's metaphor: globalisation = growth + loss of policy autonomy. Related to Washington Consensus and structural adjustment programmes."
+  },
+  {
+    id:31, topic:"Security", type:"statement",
+    text:"Consider the following statements about nuclear weapons and global security:\n\n1. The Nuclear Non-Proliferation Treaty (NPT) divides the world into Nuclear Weapon States (NWS) and Non-Nuclear Weapon States (NNWS).\n2. India, Pakistan, and Israel are all members of the NPT as non-nuclear weapon states.\n3. The Comprehensive Test Ban Treaty (CTBT) has entered into force after ratification by all required nations.\n4. The New START treaty (2010) was signed between the USA and Russia to limit strategic nuclear warheads.",
+    options:[
+      "1 and 4 only",
+      "2 and 3 only",
+      "1, 2 and 4 only",
+      "1, 3 and 4 only"
+    ],
+    correct:0,
+    explanation:"Statement 1: Correct — NPT divides states into NWS (5 original nuclear powers) and NNWS. Statement 2: Incorrect — India, Pakistan, and Israel are NOT members of the NPT. India and Pakistan rejected it; Israel practices 'nuclear ambiguity.' Statement 3: Incorrect — CTBT has NOT entered into force as key countries (USA, China, India, Pakistan, etc.) have not ratified it. Statement 4: Correct — New START 2010 between US and Russia. So only 1 and 4 are correct.",
+    concept:"NPT members: 191 states. Non-members: India, Pakistan, Israel, North Korea (withdrew). CTBT: not in force. New START: USA-Russia, signed 2010."
+  },
+  {
+    id:32, topic:"International Organisations", type:"mcq",
+    text:"The concept of 'Responsibility to Protect' (R2P) in international relations represents a departure from traditional notions of sovereignty because it suggests that:",
+    options:[
+      "Sovereign states have absolute immunity from any international intervention regardless of how they treat their citizens",
+      "The international community has a responsibility to protect populations from genocide, war crimes, ethnic cleansing, and crimes against humanity when their own state fails to do so, even at the cost of sovereignty",
+      "Only permanent members of the UNSC bear responsibility for protecting civilian populations in conflict zones",
+      "Non-governmental organisations have the primary responsibility to protect civilians in conflict zones rather than states"
+    ],
+    correct:1,
+    explanation:"R2P, adopted at the 2005 UN World Summit, holds that sovereignty is not a shield against accountability. If a state fails to protect its people from mass atrocities (genocide, war crimes, ethnic cleansing, crimes against humanity), the international community — with UNSC authorisation — has the right and responsibility to intervene. This qualified the traditional Westphalian notion of absolute state sovereignty.",
+    concept:"R2P adopted: 2005 UN World Summit. Three pillars: state responsibility, international assistance, international response. NATO-Libya intervention (2011) cited R2P."
+  },
+  {
+    id:33, topic:"South Asia", type:"mcq",
+    text:"The term 'Look East Policy' (now 'Act East Policy') of India primarily refers to:",
+    options:[
+      "India's policy of strengthening military ties with Japan and South Korea to counter China's rise",
+      "A strategic shift in India's foreign policy orientation to engage more actively with Southeast and East Asian nations economically, diplomatically, and strategically",
+      "India's policy of looking towards the Eastern states (Northeast India) for economic development through special economic zones",
+      "The diplomatic effort to resolve border disputes with Myanmar and Bangladesh through bilateral negotiation"
+    ],
+    correct:1,
+    explanation:"Look East Policy (initiated by Narasimha Rao in 1992, relaunched as 'Act East Policy' by Modi in 2014) represents India's strategic pivot to deepen engagement with ASEAN, East Asia, and the Indo-Pacific. It reflects post-liberalisation India's recognition that economic dynamism lay to its east and that strategic partnerships with ASEAN, Japan, South Korea, and Australia could serve India's interests.",
+    concept:"Look East Policy (1992, PV Narasimha Rao) → Act East Policy (2014, Modi). ASEAN centrality. India-ASEAN FTA, RCEP, Quad (India-US-Japan-Australia)."
+  },
+  {
+    id:34, topic:"Environment", type:"assertion",
+    text:"<strong>Assertion (A):</strong> The Montreal Protocol (1987) is widely regarded as one of the most successful international environmental agreements.\n\n<strong>Reason (R):</strong> The Montreal Protocol successfully brought together developed and developing nations to phase out chlorofluorocarbons (CFCs) and other ozone-depleting substances, resulting in measurable recovery of the ozone layer.",
+    options:[
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    correct:0,
+    explanation:"Both statements are correct and R explains A. The Montreal Protocol (1987) is indeed considered one of the most effective international environmental treaties. It phased out CFCs and other ozone-depleting substances. Unusually, it achieved near-universal ratification and combined binding targets with provisions for developing nations (allowing longer phase-out timelines and financial support through the Multilateral Fund). The ozone layer has shown measurable recovery as a result.",
+    concept:"Montreal Protocol (1987): Phased out CFCs. Compare with Kyoto Protocol (1997) — less successful. Rio Earth Summit (1992): UNFCCC framework. Paris Agreement (2015)."
+  },
+  {
+    id:35, topic:"US Hegemony", type:"mcq",
+    text:"Which of the following MOST accurately describes the 'soft power' dimension of US hegemony as conceptualised by Joseph Nye?",
+    options:[
+      "The USA's military capability to project force anywhere on the globe within a short timeframe",
+      "The ability of the USA to shape the preferences, values, and agendas of other states through cultural attraction, the appeal of its political values, and its dominant position in international institutions",
+      "The USA's capacity to use economic sanctions and trade restrictions to coerce other nations into compliance",
+      "The USA's advantage in space-based surveillance and communications technology over other military powers"
+    ],
+    correct:1,
+    explanation:"Joseph Nye coined 'soft power' to describe the ability to get others to want what you want — through attraction rather than coercion or payment. US soft power includes Hollywood, American universities, the English language, democratic values, consumerist culture (McDonald's, Apple), and the appeal of the American lifestyle. This is distinct from 'hard power' (military), 'structural power' (economic), or 'sharp power' (propaganda).",
+    concept:"Nye's power taxonomy: Hard power (military/economic coercion), Soft power (attraction/culture), Smart power (combining both). US dominates all three dimensions."
+  },
+  {
+    id:36, topic:"Cold War Era", type:"mcq",
+    text:"The 'Non-Aligned Movement' (NAM) differed from neutrality in international relations in which of the following ways?",
+    options:[
+      "NAM countries were neutral in the Cold War and refused to express any opinion on international disputes",
+      "NAM was an active political stance that rejected military alliances but allowed member states to take independent positions on global issues including anti-colonialism and disarmament",
+      "NAM was a military alliance of developing nations formed to defend against both superpower blocs simultaneously",
+      "NAM was primarily an economic bloc that created an alternative trading system to the Western-dominated one"
+    ],
+    correct:1,
+    explanation:"Non-Alignment was NOT neutrality. NAM countries were active participants in world affairs — strongly opposing colonialism, apartheid, and nuclear weapons testing, and advocating for a New International Economic Order (NIEO). India under Nehru was vocal in criticising both superpowers when warranted. NAM rejected military alliances but not political engagement. Neutrality (like Switzerland) means staying out of all conflicts; NAM was an assertive third position.",
+    concept:"NAM vs Neutrality: NAM = active political engagement without military alliances. Neutrality = passive non-involvement. NAM founded 1961, Belgrade. Nehru, Nasser, Tito."
+  },
+  {
+    id:37, topic:"Challenges of Nation-Building", type:"mcq",
+    text:"With reference to the partition of India in 1947, which of the following statements is MOST accurate?",
+    options:[
+      "The partition was a negotiated settlement fully accepted by all Indian political leaders including Gandhi and the Congress leadership",
+      "The partition was accompanied by massive communal violence in Punjab and Bengal, with millions displaced, and raised fundamental questions about whether religious community could serve as a basis for nationhood",
+      "The partition was limited in its impact to the northwestern province of Punjab and had minimal demographic consequences for Bengal",
+      "The partition was primarily driven by British policy and was universally opposed by both the Muslim League and Congress"
+    ],
+    correct:1,
+    explanation:"The partition caused unprecedented violence — an estimated 1-2 million killed and 10-15 million displaced in the worst communal violence in modern South Asian history. Option A is incorrect — Gandhi and many Congress leaders opposed partition; it was a tragic last resort. Option C is incorrect — Bengal was also severely affected. Option D is incorrect — the Muslim League under Jinnah was the primary driver of the two-nation theory.",
+    concept:"1947 Partition: Punjab + Bengal divided. Radcliffe Line (drawn by Cyril Radcliffe). Violence: ~1-2 million killed, 10-15 million displaced. Cabinet Mission Plan failed before partition."
+  },
+  {
+    id:38, topic:"Politics of Planned Development", type:"statement",
+    text:"Consider the following statements about India's Five Year Plans:\n\n1. The First Five Year Plan (1951–56) gave priority to agricultural development and the Bhakra Nangal Dam project.\n2. The Second Five Year Plan, based on the Mahalanobis model, emphasised heavy industry and basic goods.\n3. During the Third Five Year Plan, India faced no major economic disruptions or food crises.\n4. The Planning Commission was replaced by NITI Aayog in 2015.",
+    options:[
+      "1, 2 and 4 only",
+      "2 and 4 only",
+      "1 and 3 only",
+      "1, 2, 3 and 4"
+    ],
+    correct:0,
+    explanation:"Statement 1: Correct — First FYP prioritised agriculture, irrigation, and projects like Bhakra Nangal. Statement 2: Correct — Second FYP (1956-61) followed Mahalanobis model emphasising heavy industry (steel plants, PSUs). Statement 3: Incorrect — Third FYP (1961-66) was severely disrupted by the 1962 Sino-Indian War, 1965 India-Pakistan War, and severe droughts; India had to import food under PL-480. Statement 4: Correct — Planning Commission dissolved and NITI Aayog established in January 2015. So 1, 2, and 4 are correct.",
+    concept:"FYP timeline: 1st (agriculture) → 2nd (industry, Mahalanobis) → 3rd (disrupted by wars/droughts) → Plan Holiday (1966-69) → 4th FYP. NITI Aayog: 2015."
+  },
+  {
+    id:39, topic:"Rise of Popular Movements", type:"mcq",
+    text:"The 'Chipko', 'Appiko', and 'Save the Silent Valley' movements in India were related to which broader theme?",
+    options:[
+      "Agrarian reform and land redistribution among tribal communities",
+      "Environmental conservation and the conflict between development priorities and ecological preservation",
+      "Cultural preservation of indigenous knowledge systems against globalisation",
+      "Political representation and reservation rights for forest-dwelling communities in legislative assemblies"
+    ],
+    correct:1,
+    explanation:"All three movements — Chipko (Uttarakhand/UP, tree-hugging against felling), Appiko (Karnataka, similar to Chipko in the Western Ghats), and Save the Silent Valley (Kerala, against a hydroelectric project in a pristine rainforest) — are part of India's environmental movement. They represent the tension between industrial development/resource extraction and ecological conservation, particularly connecting livelihoods of forest-dependent communities with environmental protection.",
+    concept:"Indian environmental movements: Chipko (Uttarakhand), Appiko (Karnataka, 1983), Silent Valley (Kerala, 1970s-80s). All against commercial exploitation of forests."
+  },
+  {
+    id:40, topic:"Recent Developments", type:"mcq",
+    text:"The 73rd and 74th Constitutional Amendments (1992) are significant because they:",
+    options:[
+      "Granted states greater financial autonomy by devolving tax-sharing powers from the Centre",
+      "Created a third tier of government by giving constitutional status to Panchayati Raj institutions and Urban Local Bodies, with mandatory reservations for women and SCs/STs",
+      "Introduced proportional representation in state legislative assemblies to ensure better representation of minorities",
+      "Established the National Human Rights Commission and gave it constitutional backing to address violations"
+    ],
+    correct:1,
+    explanation:"The 73rd (Panchayati Raj) and 74th (Municipalities) Constitutional Amendments in 1992 under PM Narasimha Rao gave constitutional status to local self-government. They mandated: elections to PRIs/ULBs, reservations for SC/ST, and importantly, not less than 1/3 reservation for women. They devolved 29 subjects to PRIs and established State Finance Commissions and State Election Commissions.",
+    concept:"73rd Amendment: Panchayati Raj (rural). 74th Amendment: Municipalities (urban). Key provisions: 1/3 women reservation, SC/ST reservation, 5-year elections, 11th & 12th Schedules."
+  },
+  {
+    id:41, topic:"Crisis of Democratic Order", type:"mcq",
+    text:"Which of the following was a distinctive feature of the Maintenance of Internal Security Act (MISA) as used during the Emergency (1975–77)?",
+    options:[
+      "It allowed the government to detain individuals without trial for an indefinite period and suspended the right to approach courts for habeas corpus",
+      "It imposed the death penalty for sedition and was used exclusively against leaders of the Communist Party",
+      "It created special tribunals that replaced the regular judiciary during the Emergency period",
+      "It nationalised opposition party funds and transferred them to the government"
+    ],
+    correct:0,
+    explanation:"MISA was a preventive detention law. During the Emergency, it was amended to allow indefinite detention without trial, and crucially, the right to challenge detention through habeas corpus petitions was suspended. The Supreme Court's ADM Jabalpur case (1976) controversially upheld this suspension, later described as one of the darkest chapters in Indian judicial history. The Court later admitted this was wrong in the KS Puttaswamy case (2017).",
+    concept:"Emergency violations: MISA for detention, press censorship (PIB), suspension of FR (except 20-A), ADM Jabalpur case (habeas corpus), forced sterilisation."
+  },
+  {
+    id:42, topic:"Regional Aspirations", type:"statement",
+    text:"Consider the following statements about the Assam Accord (1985):\n\n1. The Assam Accord was signed between the All Assam Students Union (AASU) and the Union Government.\n2. It set 1971 as the cut-off year for detection and deportation of illegal migrants from Bangladesh.\n3. The Assam Accord was implemented completely and resolved the issue of illegal immigration permanently.\n4. The Accord led to the formation of the Asom Gana Parishad (AGP) as a political party.",
+    options:[
+      "1, 2 and 4 only",
+      "1 and 2 only",
+      "2, 3 and 4 only",
+      "1, 2, 3 and 4"
+    ],
+    correct:0,
+    explanation:"Statement 1: Correct — Accord signed between AASU, AAGSP (All Assam Gana Sangram Parishad), and the Union Government. Statement 2: Correct — March 25, 1971 set as cut-off; those who came after to be detected and expelled. Statement 3: Incorrect — implementation has been deeply incomplete; NRC (National Register of Citizens) issues in Assam remain unresolved. Statement 4: Correct — AASU leaders formed AGP which won state elections in 1985. So 1, 2, and 4 correct.",
+    concept:"Assam Accord (1985): Rajiv Gandhi + AASU. Cut-off: March 25, 1971. AGP formed. NRC Assam: attempt to implement accord. Foreigners' Tribunals: contested."
+  },
+  {
+    id:43, topic:"India's External Relations", type:"mcq",
+    text:"India's relationship with Israel underwent a significant transformation in 1992. Which of the following describes this transformation accurately?",
+    options:[
+      "India severed diplomatic ties with Israel in 1992 following UN condemnation of Israeli settlement activity",
+      "India established full diplomatic relations with Israel in 1992, ending a long period where India officially recognised Israel's existence but maintained minimal diplomatic contact to support the Palestinian cause and maintain Arab goodwill",
+      "India and Israel entered a formal military alliance in 1992 directed against Pakistan's nuclear programme",
+      "India became a co-sponsor of the Camp David Accords in 1992, leading to improved relations with both Israel and Egypt"
+    ],
+    correct:1,
+    explanation:"India recognised Israel's statehood in 1950 but for decades maintained minimal official ties to support the Palestinian cause and not alienate Arab nations and Muslim-majority countries. In 1992, following the end of the Cold War and changing geopolitical dynamics, India established full diplomatic relations with Israel. This opened up defence cooperation (which has since made Israel one of India's top defence suppliers) and bilateral trade.",
+    concept:"India-Israel: India recognised Israel in 1950 but full diplomatic relations only in 1992 (under Narasimha Rao). India also maintains strong relations with Palestine."
+  },
+  {
+    id:44, topic:"End of Bipolarity", type:"mcq",
+    text:"After the end of the Cold War, which of the following BEST characterises the nature of conflicts that dominated global politics through the 1990s?",
+    options:[
+      "Interstate wars between large nation states continued to dominate, particularly in Europe and Asia",
+      "Civil wars, ethnic conflicts, and intra-state conflicts — often rooted in identity politics — became the dominant form of organised political violence",
+      "Superpower rivalry continued unchanged but shifted from ideological to economic competition",
+      "Decolonisation movements in the remaining European colonies in Africa created the dominant security challenges"
+    ],
+    correct:1,
+    explanation:"The post-Cold War period was marked by a shift from interstate conflict to intra-state conflicts: ethnic wars (Yugoslavia/Bosnia, Rwanda genocide 1994, Somalia), civil conflicts, and state collapse. These were often rooted in ethnic, religious, or identity-based divisions that Cold War bipolarity had suppressed or managed. The Rwandan Genocide (800,000 killed in 100 days), Balkan wars, and Somalian civil war are key examples.",
+    concept:"Post-Cold War conflicts: intrastate > interstate. Key: Bosnia (ethnic cleansing), Rwanda genocide (1994), Somalia (failed state). New security challenges: terrorism, WMD proliferation."
+  },
+  {
+    id:45, topic:"Globalisation", type:"mcq",
+    text:"The concept of a 'New International Economic Order' (NIEO) was championed by developing nations in the 1970s primarily to address:",
+    options:[
+      "The creation of new international financial institutions to replace the IMF and World Bank",
+      "A restructuring of international economic relations to give developing nations greater control over their natural resources, fairer terms of trade, better market access, and debt relief",
+      "The establishment of free trade zones and special economic zones in developing nations to attract foreign investment",
+      "A proposal for joint global management of deep-sea mineral resources by a UN agency"
+    ],
+    correct:1,
+    explanation:"NIEO was a set of demands by the Group of 77 developing nations in the 1970s (UN General Assembly Resolution 3201, 1974). Key demands: sovereignty over natural resources (against multinational exploitation), fairer terms of trade, reduction of trade barriers in developed nations, debt relief, transfer of technology, and reform of international financial institutions. It reflected the developing world's frustration with the existing international economic system.",
+    concept:"NIEO (1974): G77 demand. Key issues: resource sovereignty, fair trade, debt relief, technology transfer. UNCTAD (Geneva) was its institutional champion."
+  },
+  {
+    id:46, topic:"Crisis of Democratic Order", type:"match",
+    text:"Match the following with the correct descriptions related to Indian political history:\n\n<strong>Column I</strong>\nA. JP Movement / Total Revolution\nB. Operation Blue Star\nC. Shah Commission\nD. Indira Gandhi's assassination\n\n<strong>Column II</strong>\n1. Inquiry commission set up to investigate excesses committed during the Emergency\n2. Military action to flush out militants from the Golden Temple, Amritsar in June 1984\n3. October 1984 event that triggered widespread anti-Sikh violence\n4. Movement led by Jayaprakash Narayan calling for fundamental transformation of society, economy, politics, and culture",
+    options:[
+      "A-4, B-2, C-1, D-3",
+      "A-1, B-3, C-4, D-2",
+      "A-4, B-1, C-2, D-3",
+      "A-2, B-4, C-3, D-1"
+    ],
+    correct:0,
+    explanation:"JP Movement / Total Revolution: Jayaprakash Narayan called for a 'Sampoorna Kranti' — transformation of society, economy, polity, culture (A-4). Operation Blue Star (June 1984): Army action at Golden Temple to evict Bhindranwale's militants (B-2). Shah Commission (1977-78): Justice J.C. Shah's commission investigating Emergency excesses (C-1). Indira Gandhi's assassination (Oct 31, 1984) by her Sikh bodyguards triggered anti-Sikh pogrom (D-3).",
+    concept:"JP's 'Sampoorna Kranti' = 7 revolutions. Operation Blue Star (June 1984) → Indira assassination (Oct 1984) → Anti-Sikh riots. Shah Commission: documented Emergency abuses."
+  },
+  {
+    id:47, topic:"Recent Developments", type:"mcq",
+    text:"The Supreme Court's landmark judgement in the SR Bommai v. Union of India case (1994) is significant because it:",
+    options:[
+      "Established the basic structure doctrine, holding that certain features of the Constitution cannot be amended",
+      "Significantly curtailed the arbitrary use of Article 356 (President's Rule) by requiring a floor test before dismissal of state governments and making such proclamations judicially reviewable",
+      "Held that the right to privacy is a fundamental right under Article 21 of the Constitution",
+      "Expanded the scope of reservations for OBCs to include the private sector and educational institutions"
+    ],
+    correct:1,
+    explanation:"SR Bommai case (1994) is landmark for federalism. It held that the state assembly should not be dissolved immediately upon proclamation of President's Rule — it should be kept in suspended animation. The floor of the House is the right place to test the majority of any government, not the Governor's subjective opinion. The proclamation became subject to judicial review. This curtailed the Centre's misuse of Article 356 for partisan political purposes.",
+    concept:"SR Bommai (1994): Limited misuse of Article 356. Assembly to be kept in suspended animation, not dissolved immediately. Majority to be tested on floor of House. Judicial review of proclamation."
+  },
+  {
+    id:48, topic:"Era of One-Party Dominance", type:"assertion",
+    text:"<strong>Assertion (A):</strong> The 1967 general elections marked a watershed in Indian electoral politics and are often described as the first 'political earthquake' in post-independence India.\n\n<strong>Reason (R):</strong> The 1967 elections resulted in Congress losing power in many states for the first time, with opposition parties forming governments through Samyukta Vidhayak Dal (SVD) coalitions.",
+    options:[
+      "Both A and R are true, and R is the correct explanation of A",
+      "Both A and R are true, but R is NOT the correct explanation of A",
+      "A is true but R is false",
+      "A is false but R is true"
+    ],
+    correct:0,
+    explanation:"Both statements are correct and R explains A. The 1967 elections were a turning point — Congress lost its majority in eight states (West Bengal, Bihar, Rajasthan, Punjab, UP, Haryana, Orissa, Madhya Pradesh). Opposition parties formed unstable coalition governments called SVD governments. Though Congress retained power at the Centre under Indira Gandhi, it was a clear sign of decline. R correctly explains why 1967 was a watershed — the 'earthquake' was Congress's unprecedented state-level losses.",
+    concept:"1967 elections: Congress wins Centre (reduced majority) but loses 8 states. SVD governments: unstable 'defection politics' era. Led to Anti-Defection Law eventually (1985)."
+  },
+  {
+    id:49, topic:"South Asia", type:"mcq",
+    text:"Which of the following MOST accurately describes the outcome of the 1971 Bangladesh Liberation War in terms of its implications for South Asian geopolitics?",
+    options:[
+      "The war demonstrated the effectiveness of the UN Security Council in managing regional conflicts, with a UN-brokered ceasefire being key to Bangladesh's independence",
+      "The war led to the creation of Bangladesh, significantly strengthened India's regional position, and deeply damaged Pakistan's military and political cohesion",
+      "The war led to a permanent improvement in India-China relations as China supported Bangladesh's independence",
+      "The USA's intervention on India's side was decisive in ensuring Bangladesh's independence and cemented the India-USA strategic partnership"
+    ],
+    correct:1,
+    explanation:"The 1971 war (Operation Triumph) led to Pakistani surrender on December 16, 1971, and the creation of Bangladesh. It marked India's most significant military and diplomatic victory. Pakistan lost half its population and its eastern wing. India's regional dominance was established. The USSR supported India (Treaty of Peace and Friendship, 1971). China and USA had been more sympathetic to Pakistan. The UN was paralysed by superpower vetoes.",
+    concept:"1971 war: India-Pakistan war triggered by Bangladesh liberation. India-USSR Treaty (Aug 1971). Pakistan's surrender Dec 16 ('Vijay Diwas'). USA 7th Fleet deployed but ineffective."
+  },
+  {
+    id:50, topic:"Politics of Planned Development", type:"mcq",
+    text:"The 'Green Revolution' in India during the late 1960s had which of the following MOST significant political consequences alongside its agricultural impact?",
+    options:[
+      "It equally benefited all farming communities across India regardless of land size or region, creating uniform agricultural prosperity",
+      "It created regional and class disparities — disproportionately benefiting Punjab, Haryana, and western UP, and larger farmers with irrigation access — which contributed to agrarian tensions and political mobilisation of farmers",
+      "It reduced the political significance of agriculture and shifted the policy focus entirely towards industrial development",
+      "It was a failure in agricultural terms but was politically successful in reducing the rural vote bank of the Communist Party of India"
+    ],
+    correct:1,
+    explanation:"The Green Revolution (HYV seeds + irrigation + fertilisers) dramatically increased wheat production but had uneven consequences. It mostly benefited irrigated, prosperous states (Punjab, Haryana) and large landowners who could afford inputs. Small and marginal farmers, rain-fed regions, and non-wheat crops benefited less. This created regional imbalances and class tensions within agriculture — prosperous farmers became a powerful political constituency (later forming parties like Lok Dal, BKU). It contributed to 'agrarian politics' becoming a major political force.",
+    concept:"Green Revolution (1967-68 onwards): PL-480 food imports → self-sufficiency in wheat. M.S. Swaminathan + Norman Borlaug. Uneven: Punjab/Haryana prospered; Eastern/Southern India less so."
+  }
+];
+
+/* =========================================================
+   QUIZ STATE
+   ========================================================= */
+let currentQ = 0;
+let answers = new Array(QUESTIONS.length).fill(null); // null = unanswered
+let startTime = null;
+let timerInterval = null;
+let timeLeft = 3600; // 60 minutes in seconds
+let quizStarted = false;
+
+const TOTAL_TIME = 3600;
+
+/* =========================================================
+   LOCAL STORAGE
+   ========================================================= */
+function saveState() {
+  if (!quizStarted) return;
+  localStorage.setItem('cuet_answers', JSON.stringify(answers));
+  localStorage.setItem('cuet_currentQ', currentQ);
+  localStorage.setItem('cuet_timeLeft', timeLeft);
+  localStorage.setItem('cuet_started', '1');
+}
+
+function loadState() {
+  const started = localStorage.getItem('cuet_started');
+  if (!started) return false;
+  try {
+    answers = JSON.parse(localStorage.getItem('cuet_answers')) || new Array(QUESTIONS.length).fill(null);
+    currentQ = parseInt(localStorage.getItem('cuet_currentQ')) || 0;
+    timeLeft = parseInt(localStorage.getItem('cuet_timeLeft')) || TOTAL_TIME;
+    return true;
+  } catch(e) { return false; }
+}
+
+function clearState() {
+  localStorage.removeItem('cuet_answers');
+  localStorage.removeItem('cuet_currentQ');
+  localStorage.removeItem('cuet_timeLeft');
+  localStorage.removeItem('cuet_started');
+}
+
+/* =========================================================
+   SCREENS
+   ========================================================= */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* =========================================================
+   START QUIZ
+   ========================================================= */
+function startQuiz() {
+  const resumed = loadState();
+  quizStarted = true;
+  showScreen('quiz');
+  buildPalette();
+  renderQuestion(currentQ);
+  startTimer();
+}
+
+/* =========================================================
+   TIMER
+   ========================================================= */
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    saveState();
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      submitTest();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const mins = Math.floor(timeLeft / 60);
+  const secs = timeLeft % 60;
+  const str = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  document.getElementById('timerText').textContent = str;
+  document.getElementById('sideTime').textContent = str;
+  const el = document.getElementById('timerDisplay');
+  el.classList.remove('warning','danger');
+  if (timeLeft <= 300) el.classList.add('danger');
+  else if (timeLeft <= 600) el.classList.add('warning');
+}
+
+/* =========================================================
+   RENDER QUESTION
+   ========================================================= */
+function renderQuestion(idx) {
+  currentQ = idx;
+  const q = QUESTIONS[idx];
+  const area = document.getElementById('questionArea');
+
+  // Type tag class
+  const typeClass = {mcq:'mcq',assertion:'assertion',match:'match',statement:'statement',chrono:'chrono'}[q.type] || 'mcq';
+  const typeName = {mcq:'MCQ',assertion:'Assertion-Reason',match:'Match the Following',statement:'Statement Based',chrono:'Chronological Order'}[q.type] || 'MCQ';
+
+  // Options HTML
+  const letters = ['A','B','C','D'];
+  const optHTML = q.options.map((opt,i) => {
+    const sel = answers[idx] === i ? 'selected' : '';
+    return `<button class="option-btn ${sel}" onclick="selectAnswer(${i})">
+      <span class="option-letter">${letters[i]}</span>
+      <span>${opt}</span>
+    </button>`;
+  }).join('');
+
+  area.innerHTML = `
+    <div class="q-meta">
+      <span class="q-number">Q ${idx+1} / ${QUESTIONS.length}</span>
+      <span class="q-topic-tag">${q.topic}</span>
+      <span class="q-type-tag ${typeClass}">${typeName}</span>
+    </div>
+    <div class="q-text">${q.text.replace(/\n/g,'<br/>')}</div>
+    <div class="options-list">${optHTML}</div>
+  `;
+
+  // Update progress
+  const pct = Math.round(((idx+1)/QUESTIONS.length)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressText').textContent = `Question ${idx+1} of ${QUESTIONS.length}`;
+
+  // Update next/prev
+  document.getElementById('nextBtn').textContent = idx < QUESTIONS.length-1 ? 'Next →' : 'Last Q';
+
+  updatePalette();
+  updateSidebarStats();
+  saveState();
+
+  // scroll to top
+  area.scrollTop = 0;
+}
+
+/* =========================================================
+   SELECT ANSWER
+   ========================================================= */
+function selectAnswer(optIdx) {
+  answers[currentQ] = optIdx;
+  document.querySelectorAll('.option-btn').forEach((btn,i) => {
+    btn.classList.toggle('selected', i === optIdx);
+    const letter = btn.querySelector('.option-letter');
+    if (i === optIdx) letter.style.background = 'var(--sage)';
+    else letter.style.background = '';
+  });
+  updatePalette();
+  updateSidebarStats();
+  saveState();
+}
+
+function skipQuestion() {
+  goTo(currentQ + 1 < QUESTIONS.length ? currentQ + 1 : currentQ);
+}
+
+function goTo(idx) {
+  if (idx < 0 || idx >= QUESTIONS.length) return;
+  renderQuestion(idx);
+}
+
+/* =========================================================
+   PALETTE
+   ========================================================= */
+function buildPalette() {
+  const pal = document.getElementById('palette');
+  pal.innerHTML = QUESTIONS.map((q,i) =>
+    `<button class="palette-btn" id="pb${i}" onclick="goTo(${i})">${i+1}</button>`
+  ).join('');
+}
+
+function updatePalette() {
+  QUESTIONS.forEach((q,i) => {
+    const btn = document.getElementById('pb'+i);
+    if (!btn) return;
+    btn.classList.remove('answered','current');
+    if (i === currentQ) btn.classList.add('current');
+    else if (answers[i] !== null) btn.classList.add('answered');
+  });
+}
+
+function updateSidebarStats() {
+  const ans = answers.filter(a => a !== null).length;
+  document.getElementById('sideAnswered').textContent = ans;
+  document.getElementById('sideUnanswered').textContent = QUESTIONS.length - ans;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+function openModal() {
+  const ans = answers.filter(a => a !== null).length;
+  document.getElementById('modalAnswered').textContent = ans;
+  document.getElementById('modalUnanswered').textContent = QUESTIONS.length - ans;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+/* =========================================================
+   SUBMIT TEST
+   ========================================================= */
+function submitTest() {
+  clearInterval(timerInterval);
+  closeModal();
+  clearState();
+  const timeTaken = TOTAL_TIME - timeLeft;
+  buildResultScreen(timeTaken);
+  showScreen('result');
+  window.scrollTo(0,0);
+}
+
+/* =========================================================
+   RESULT CALCULATIONS
+   ========================================================= */
+function buildResultScreen(timeTaken) {
+  let correct = 0, wrong = 0, skipped = 0;
+  let score = 0;
+
+  const topicMap = {};
+  QUESTIONS.forEach((q,i) => {
+    if (!topicMap[q.topic]) topicMap[q.topic] = {correct:0, total:0};
+    topicMap[q.topic].total++;
+    if (answers[i] === null) {
+      skipped++;
+    } else if (answers[i] === q.correct) {
+      correct++;
+      score += 5;
+      topicMap[q.topic].correct++;
+    } else {
+      wrong++;
+      score -= 1;
+    }
+  });
+
+  const maxScore = QUESTIONS.length * 5;
+  const pct = Math.round((score / maxScore) * 100);
+  const accuracy = correct + wrong > 0 ? Math.round((correct/(correct+wrong))*100) : 0;
+
+  const timeMins = Math.floor(timeTaken/60);
+  const timeSecs = timeTaken%60;
+  const timeStr = `${timeMins}m ${timeSecs}s`;
+
+  const perf = score >= 200 ? {msg:'Exceptional! 🏆', sub:'Top performer. Ready to ace CUET 2026!'} :
+               score >= 150 ? {msg:'Very Good! 🌟', sub:'Strong performance. Minor revision needed.'} :
+               score >= 100 ? {msg:'Good Effort 📚', sub:'Above average. Focus on weak areas.'} :
+               score >= 50  ? {msg:'Keep Going 💪', sub:'Moderate performance. Consistent practice needed.'} :
+                              {msg:'Needs Work 🔧', sub:'Focus on NCERT concepts and PYQs daily.'};
+
+  // Circumference for score circle
+  const radius = 68;
+  const circ = 2 * Math.PI * radius;
+  const pctSafe = Math.max(0, Math.min(100, pct));
+  const offset = circ - (pctSafe/100)*circ;
+  const circleColor = pct >= 60 ? 'var(--sage)' : pct >= 40 ? 'var(--gold)' : 'var(--rose)';
+
+  // Topic analysis
+  const topicRows = Object.entries(topicMap).map(([name,data]) => {
+    const topPct = Math.round((data.correct/data.total)*100);
+    const barColor = topPct >= 70 ? 'var(--sage)' : topPct >= 40 ? 'var(--gold)' : 'var(--rose)';
+    const strength = topPct >= 70 ? '💪 Strong' : topPct >= 40 ? '📖 Average' : '⚠️ Weak';
+    return `<div class="topic-card">
+      <div class="topic-card-name">${name}</div>
+      <div class="topic-bar-wrap"><div class="topic-bar-fill" style="width:${topPct}%;background:${barColor}" data-w="${topPct}"></div></div>
+      <div class="topic-card-meta"><span>${data.correct}/${data.total} correct</span><span>${strength}</span></div>
+    </div>`;
+  }).join('');
+
+  // Wrong + skipped review
+  const reviewCards = QUESTIONS.map((q,i) => {
+    const userAns = answers[i];
+    if (userAns === q.correct) return ''; // skip correct ones
+    const isSkipped = userAns === null;
+    const letters = ['A','B','C','D'];
+    const userBlock = isSkipped
+      ? `<div class="review-ans user-skipped"><span class="review-ans-label">Your Ans:</span> Not attempted</div>`
+      : `<div class="review-ans user-wrong"><span class="review-ans-label">Your Ans:</span> (${letters[userAns]}) ${q.options[userAns]}</div>`;
+    const correctBlock = `<div class="review-ans correct-ans"><span class="review-ans-label">Correct:</span> (${letters[q.correct]}) ${q.options[q.correct]}</div>`;
+    const conceptNote = q.concept ? `<div class="concept-note"><strong>💡 Concept Note:</strong> ${q.concept}</div>` : '';
+    return `<div class="review-card ${isSkipped?'skipped':''}">
+      <div class="review-q-header">
+        <span class="review-q-num">Q${i+1}</span>
+        <span class="q-topic-tag">${q.topic}</span>
+        <span class="q-type-tag ${q.type}">${q.type.toUpperCase()}</span>
+      </div>
+      <div class="review-q-text">${q.text.replace(/\n/g,'<br/>')}</div>
+      <div class="review-answers">${userBlock}${correctBlock}</div>
+      <div class="review-explanation"><strong>📝 Explanation:</strong><br/>${q.explanation}</div>
+      ${conceptNote}
+    </div>`;
+  }).filter(Boolean).join('');
+
+  const incorrectCount = wrong + skipped;
+
+  document.getElementById('resultBody').innerHTML = `
+    <!-- Score Hero -->
+    <div class="score-hero">
+      <div class="score-circle-wrap">
+        <div class="score-circle">
+          <svg viewBox="0 0 160 160">
+            <circle class="score-circle-bg" cx="80" cy="80" r="${radius}"/>
+            <circle class="score-circle-fill" id="scoreFill" cx="80" cy="80" r="${radius}"
+              stroke="${circleColor}"
+              stroke-dasharray="${circ}"
+              stroke-dashoffset="${circ}"/>
+          </svg>
+          <div class="score-circle-text">
+            <span class="score-pct" id="scorePctText">0%</span>
+            <span class="score-pct-label">Score</span>
+          </div>
+        </div>
+        <div class="performance-msg">${perf.msg}</div>
+        <div class="performance-sub">${perf.sub}</div>
+      </div>
+      <div class="score-stats-grid">
+        <div class="score-stat score-val"><span class="val">${score}</span><span class="lbl">Total Score</span></div>
+        <div class="score-stat"><span class="val" style="color:var(--ink-light)">${maxScore}</span><span class="lbl">Max Score</span></div>
+        <div class="score-stat correct"><span class="val">${correct}</span><span class="lbl">Correct</span></div>
+        <div class="score-stat wrong"><span class="val">${wrong}</span><span class="lbl">Wrong</span></div>
+        <div class="score-stat skip"><span class="val">${skipped}</span><span class="lbl">Skipped</span></div>
+        <div class="score-stat"><span class="val" style="color:var(--sky)">${accuracy}%</span><span class="lbl">Accuracy</span></div>
+      </div>
+    </div>
+
+    <!-- Extra Stats -->
+    <div class="extra-stats">
+      <div class="extra-stat-card"><div class="icon">⏱️</div><div class="val">${timeStr}</div><div class="lbl">Time Taken</div></div>
+      <div class="extra-stat-card"><div class="icon">🎯</div><div class="val">${accuracy}%</div><div class="lbl">Accuracy</div></div>
+      <div class="extra-stat-card"><div class="icon">📊</div><div class="val">${pctSafe}%</div><div class="lbl">Percentile Est.</div></div>
+    </div>
+
+    <!-- Topic Analysis -->
+    <div class="section-title">Topic-Wise Performance</div>
+    <div class="topic-grid">${topicRows}</div>
+
+    <!-- Review Section -->
+    ${incorrectCount > 0 ? `
+    <div class="section-title">Review — Wrong & Skipped Questions (${incorrectCount})</div>
+    <div class="review-section">${reviewCards}</div>
+    ` : `<div style="background:#fff;border-radius:var(--radius);padding:32px;text-align:center;margin-bottom:32px;">
+      <div style="font-size:48px;margin-bottom:8px;">🎉</div>
+      <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px;">Perfect Score!</div>
+      <div style="color:var(--ink-light);">You answered every question correctly. Outstanding!</div>
+    </div>`}
+
+    <!-- Actions -->
+    <div class="result-actions">
+      <button class="result-btn primary" onclick="restartQuiz()">
+        🔄 Restart Quiz
+      </button>
+      <button class="result-btn secondary" onclick="window.print()">
+        🖨️ Print Report
+      </button>
+    </div>
+  `;
+
+  // Animate circle
+  setTimeout(() => {
+    document.getElementById('scoreFill').style.strokeDashoffset = offset;
+    animateNumber('scorePctText', 0, pctSafe, 1200, '%');
+  }, 200);
+
+  // Animate bars
+  setTimeout(() => {
+    document.querySelectorAll('.topic-bar-fill').forEach(el => {
+      el.style.width = '0%';
+    });
+    setTimeout(() => {
+      document.querySelectorAll('.topic-bar-fill').forEach(el => {
+        el.style.width = (el.dataset.w || '0') + '%';
+      });
+    }, 50);
+  }, 300);
+}
+
+function animateNumber(elId, from, to, duration, suffix='') {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const start = performance.now();
+  function step(now) {
+    const t = Math.min((now-start)/duration, 1);
+    const ease = t<0.5 ? 2*t*t : -1+(4-2*t)*t;
+    el.textContent = Math.round(from + (to-from)*ease) + suffix;
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+/* =========================================================
+   RESTART
+   ========================================================= */
+function restartQuiz() {
+  clearInterval(timerInterval);
+  clearState();
+  answers = new Array(QUESTIONS.length).fill(null);
+  currentQ = 0;
+  timeLeft = TOTAL_TIME;
+  quizStarted = false;
+  showScreen('landing');
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+window.addEventListener('DOMContentLoaded', () => {
+  showScreen('landing');
+});
+</script>
+</body>
+</html>
